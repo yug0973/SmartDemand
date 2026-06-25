@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+
+# Data handling
+pandas
+numpy
+
+# Machine Learning (for future model upgrades)
+scikit-learn
+
+# If your demand_predictor.py uses math and json, they are built-in Python libs (NO need to install)
