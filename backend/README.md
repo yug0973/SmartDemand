@@ -1,19 +1,11 @@
-FastAPI backend for demand prediction.
+# SmartDemand API
 
-Files:
-- main.py              : FastAPI app exposing /predict and /health
-- demand_predictor.py  : Copied from the project's scripts/ directory (original path: /mnt/data/demand_analysis_extracted/scripts/demand_predictor.py)
+The FastAPI backend. Setup, the CSV format and the model are described in the [main README](../README.md).
 
-How to run locally:
-1. cd backend
-2. python -m venv .venv
-3. source .venv/bin/activate   # or .venv\Scripts\activate on Windows
-4. pip install -r requirements.txt
-5. uvicorn main:app --reload --port 8000
+- `main.py`: the app. `POST /upload/predict` takes a CSV as the multipart field `file`; `GET /health` returns `{"status":"ok"}`.
+- `demand_predictor.py`: the rule-based model. `predict_from_csv()` accepts a file path or a pandas DataFrame and returns the forecast, the production plan and the scenarios.
 
-Example request (curl):
-curl -X POST "http://localhost:8000/predict" -H "Content-Type: application/json" -d '{"data": {}}'
-
-Notes:
-- The FastAPI wrapper tries to call a function named `predict`, `run_prediction`, `forecast`, or `main` inside demand_predictor.py.
-- If your script uses heavy models, consider saving the model and loading lazily on first request.
+```bash
+python main.py                                       # or: uvicorn main:app --reload --port 8000
+curl -F file=@../sample_sales.csv http://localhost:8000/upload/predict
+```

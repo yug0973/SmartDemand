@@ -1,0 +1,11 @@
+product,past_sales,month_number,region_type,festival,population
+T-Shirts,1250,11,Urban,Diwali,2000000
+T-Shirts,980,11,Semi-Urban,Diwali,900000
+T-Shirts,640,11,Rural,Diwali,400000
+Jeans,2100,11,Urban,Diwali,2000000
+Jeans,1500,11,Semi-Urban,Diwali,900000
+Jeans,900,11,Rural,None,400000
+Jackets,4700,12,Urban,Christmas,2000000
+Jackets,2600,12,Semi-Urban,None,900000
+Kurtas,1800,10,Urban,Navratri,2000000
+Kurtas,1400,10,Rural,Navratri,400000
